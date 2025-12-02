@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Days Since Birth Calculator</title>
+</head>
+<body style="font-family: Arial; margin: 40px;">
+
+    <h2>Days Since Birth Calculator</h2>
+
+    <label>Enter your Birthdate:</label>
+    <input type="date" id="birthdate">
+    <button onclick="calculateDays()">Calculate</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculateDays() {
+            const birthdate = document.getElementById("birthdate").value;
+
+            if (!birthdate) {
+                document.getElementById("result").innerText = "Please select a date.";
+                return;
+            }
+
+            const birth = new Date(birthdate);
+            const today = new Date();
+
+            const diffTime = today - birth;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+            document.getElementById("result").innerText =
+                "You have lived " + diffDays + " days.";
+        }
+    </script>
+
+</body>
+</html>
